@@ -1,0 +1,5 @@
+include README.md
+include LICENSE
+recursive-include model_visualizer/templates *.html
+recursive-include model_visualizer/static *.js *.css
+recursive-include tests *.py

@@ -1,0 +1,54 @@
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-model-visualizer"
+version = "0.1.0"
+description = "Reusable Django app to visualize Django models and relationships"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Hossein Tajfirouz", email = "hosseintajfirouz@gmail.com" }
+]
+keywords = ["django", "models", "visualization", "erd", "schema"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Web Environment",
+  "Framework :: Django",
+  "Framework :: Django :: 4.2",
+  "Framework :: Django :: 5.0",
+  "Framework :: Django :: 5.1",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+  "Django>=4.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/ht21992/django-model-visualizer"
+Repository = "https://github.com/ht21992/django-model-visualizer"
+Issues = "https://github.com/ht21992/django-model-visualizer/issues"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["model_visualizer*", "tests*"]
+
+[tool.setuptools.package-data]
+model_visualizer = [
+  "templates/model_visualizer/*.html",
+  "static/model_visualizer/*.js",
+  "static/model_visualizer/*.css",
+]

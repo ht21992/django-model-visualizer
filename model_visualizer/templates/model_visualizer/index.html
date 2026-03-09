@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Django Model Visualizer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'model_visualizer/styles.css' %}">
+</head>
+<body>
+    <div class="mv-shell">
+        <div id="mv-toast" class="mv-toast" hidden></div>
+        <aside class="mv-sidebar">
+            <h1>Django Model Visualizer</h1>
+
+            <form id="filter-form" class="mv-form">
+                <label>
+                    <span>App label</span>
+                    <input type="text" name="app_label" value="{{ request.GET.app_label|default:'' }}">
+                </label>
+
+                <label class="mv-check">
+                    <input type="checkbox" name="include_auto_created" {% if request.GET.include_auto_created %}checked{% endif %}>
+                    <span>Include auto-created models</span>
+                </label>
+
+                <label class="mv-check">
+                    <input type="checkbox" name="include_proxy" {% if request.GET.include_proxy %}checked{% endif %} >
+                    <span>Include proxy models</span>
+                </label>
+
+                <label class="mv-check">
+                    <input type="checkbox" name="include_django_apps" {% if request.GET.include_django_apps %}checked{% endif %}>
+                    <span>Include Django contrib apps</span>
+                </label>
+
+                <button type="submit">Refresh</button>
+            </form>
+
+            <div class="mv-meta">
+                <div><strong>Models:</strong> <span id="meta-model-count">{{ graph_meta.model_count }}</span></div>
+                <div><strong>Relations:</strong> <span id="meta-edge-count">{{ graph_meta.edge_count }}</span></div>
+            </div>
+
+            <div class="mv-legend">
+                <h2>Legend</h2>
+                <ul>
+                    <li><span class="legend-line fk"></span> ForeignKey</li>
+                    <li><span class="legend-line o2o"></span> OneToOne</li>
+                    <li><span class="legend-line m2m"></span> ManyToMany</li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="mv-main">
+            <div id="viz-toolbar" class="mv-toolbar">
+                <button type="button" data-action="zoom-in">Zoom in</button>
+                <button type="button" data-action="zoom-out">Zoom out</button>
+                <button type="button" data-action="reset-layout">Reset layout</button>
+            </div>
+
+            <div class="mv-canvas-shell">
+                <svg id="graph" class="mv-graph"></svg>
+            </div>
+
+            <div class="mv-help">
+                <strong>Controls</strong>
+                <ul>
+                    <li>Drag cards to reorganize</li>
+                    <li>Drag empty space to pan</li>
+                    <li>Use mouse wheel to zoom</li>
+                    <li>Click a model to highlight its relations</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        window.MODEL_GRAPH_API_URL = "{% url 'model_visualizer:graph-api' %}";
+    </script>
+    <script src="{% static 'model_visualizer/app.js' %}"></script>
+</body>
+</html>
